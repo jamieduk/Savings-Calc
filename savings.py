@@ -948,13 +948,13 @@ def rename_goal(goal: dict, data: dict, password: str) -> None:
 
 
 def delete_goal(goal: dict, data: dict, password: str) -> bool:
-    answer = input(f"Delete goal '{goal.get('name')}'? [y/N]: ").strip().lower()
+    answer = input(f"Remove goal '{goal.get('name')}'? [y/N]: ").strip().lower()
     if answer not in ("y", "yes"):
         print("Cancelled.")
         return False
     data["goals"] = [item for item in data["goals"] if item is not goal]
     save_goal(data, password)
-    print("Goal deleted.")
+    print("Goal removed.")
     return True
 
 
@@ -1046,7 +1046,7 @@ def goal_menu(goal: dict, data: dict, password: str) -> None:
         print("  3) Change target time")
         print("  4) Start countdown  <<<")
         print("  5) Rename goal")
-        print("  6) Delete goal")
+        print("  6) Remove goal")
         print("  0) Back")
         print("=" * 52)
         choice = input("Choose an option: ").strip()
@@ -1095,6 +1095,7 @@ def print_menu(data: dict) -> None:
     print("-" * 58)
     print("  N) New goal")
     print("  C) Countdown a goal    (or C1, C2, ... for a specific goal)")
+    print("  D) Remove a goal")
     print("  P) Change password")
     print("  S) Show saved data")
     print("  0) Lock and exit")
@@ -1171,6 +1172,10 @@ def menu_loop(data: dict, password: str) -> None:
             goal = pick_goal(data, "Countdown which goal number? ")
             if goal is not None:
                 countdown(goal)
+        elif choice == "d":
+            goal = pick_goal(data, "Remove which goal number? ")
+            if goal is not None:
+                delete_goal(goal, data, password)
         elif choice == "p":
             password = change_password(data, password)
         elif choice == "s":

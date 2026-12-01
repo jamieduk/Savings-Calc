@@ -941,12 +941,12 @@ rename_goal() { # index
 delete_goal() { # index -> returns 0 when deleted
     local index="$1" answer
     goal_parse "${GOALS[$index]}"
-    read -r -p "Delete goal '$G_NAME'? [y/N]: " answer || return 1
+    read -r -p "Remove goal '$G_NAME'? [y/N]: " answer || return 1
     case "$answer" in
         y|Y|yes|YES)
             GOALS=("${GOALS[@]:0:$index}" "${GOALS[@]:$(( index + 1 ))}")
             save_data "$CURRENT_PASSWORD" >/dev/null 2>&1 || true
-            echo "Goal deleted."
+            echo "Goal removed."
             return 0
             ;;
         *)
@@ -1108,6 +1108,7 @@ print_menu() {
     printf -- '----------------------------------------------------------\n'
     printf '  N) New goal\n'
     printf '  C) Countdown a goal    (or C1, C2, ... for a specific goal)\n'
+    printf '  D) Remove a goal\n'
     printf '  P) Change password\n'
     printf '  S) Show saved data\n'
     printf '  0) Lock and exit\n'
@@ -1138,7 +1139,7 @@ goal_menu() { # index
         printf '  3) Change target time\n'
         printf '  4) Start countdown  <<<\n'
         printf '  5) Rename goal\n'
-        printf '  6) Delete goal\n'
+        printf '  6) Remove goal\n'
         printf '  0) Back\n'
         printf '====================================================\n'
         read -r -p "Choose an option: " choice || return
@@ -1189,6 +1190,11 @@ menu_loop() {
                     countdown "${GOALS[$index]}"
                 else
                     echo "! Unknown goal."
+                fi
+                ;;
+            d|D)
+                if index=$(pick_goal_index "Remove which goal number? "); then
+                    [ -n "$index" ] && delete_goal "$index"
                 fi
                 ;;
             p|P) change_password ;;
