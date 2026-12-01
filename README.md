@@ -1,8 +1,10 @@
 
-
 Savings Calculator
 
 https://github.com/jamieduk/Savings-Calc
+
+<img width="814" height="516" alt="Screenshot From 2026-12-01 11-56-29" src="https://github.com/user-attachments/assets/849f558c-c762-4aa8-9087-79fc1ea34906" />
+<img width="814" height="516" alt="Screenshot From 2026-12-01 11-55-39" src="https://github.com/user-attachments/assets/77f9df6f-3d55-4a06-b692-f89c754bdeeb" />
 
 
 ./start.sh
