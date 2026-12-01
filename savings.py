@@ -44,7 +44,7 @@ PASSWORD_FILE = BASE_DIR / "password.txt"
 SETTINGS_FILE = BASE_DIR / "settings.json"
 
 OPENSSL = shutil.which("openssl") or "openssl"
-DEFAULT_PASSWORD = "savings"
+DEFAULT_PASSWORD = "12345678"
 KDF_ITERATIONS = 100000
 HASH_ALGO = "sha512crypt"
 DATA_VERSION = 2
