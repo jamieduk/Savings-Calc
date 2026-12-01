@@ -1,5 +1,4 @@
 
-
 Savings Calculator
 
 https://github.com/jamieduk/Savings-Calc
@@ -7,6 +6,7 @@ https://github.com/jamieduk/Savings-Calc
 
 ./start.sh
 
+Default Password is 12345678    * Change This!
 
 ==============================================
   Savings Calculator  (Bash)
